@@ -2,53 +2,84 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import heroImg from "./assets/hero.png";
 import "./App.css";
-import { useState } from "react";
-
-function Increment() {
-  // let count = 0; // this is variable
-  const [count, setCount] = useState(0); // this is state
-  return (
-    <>
-      <h1>Count = {count}</h1>
-      <button
-        onClick={() => {
-          setCount(count + 1);
-        }}
-      >
-        Increment
-      </button>
-    </>
-  );
-}
-
-function ChangeImgLocation() {
-  // let leftPos = 0;
-  const [leftPos, setLeftPos] = useState(0);
-  return (
-    <>
-      <button
-        onClick={() => {
-          setLeftPos(300);
-        }}
-      >
-        Move Right
-      </button>
-      <img
-        src={
-          "https://du-website.s3.ap-south-1.amazonaws.com/U01/Faculty-Photo/15---28-04-2023-02-07-35.jpg"
-        }
-        style={{ position: "relative", left: leftPos + "px" }}
-        width={"100px"}
-      />
-    </>
-  );
-}
+import { useEffect, useState } from "react";
+import MovieList from "./MovieList";
 
 function App() {
+  const [data, setData] = useState({
+    username: "",
+    firstname: "",
+    lastname: "",
+    age: "",
+    rollNo: "",
+  });
+  console.log("data = ", data);
   return (
     <>
-      {/* <Increment /> */}
-      <ChangeImgLocation />
+      <input
+        placeholder="Enter Username"
+        type="text"
+        onChange={(e) => {
+          setData({
+            ...data,
+            username: e.target.value,
+          });
+        }}
+      />
+      <br />
+      <input
+        type="text"
+        placeholder="Enter Firstname"
+        onChange={(e) => {
+          setData({
+            ...data,
+            firstname: e.target.value,
+          });
+        }}
+      />
+      <br />
+      <input
+        type="text"
+        placeholder="Enter LastName"
+        onChange={(e) => {
+          setData({
+            ...data,
+            lastname: e.target.value,
+          });
+        }}
+      />
+      <br />
+      <input
+        type="text"
+        placeholder="Enter Age"
+        onChange={(e) => {
+          setData({
+            ...data,
+            age: e.target.value,
+          });
+        }}
+      />
+      <br />
+      <input
+        type="text"
+        placeholder="Enter Age"
+        onChange={(e) => {
+          setData({
+            ...data,
+            rollNo: e.target.value,
+          });
+        }}
+      />
+      UserName = {data.username}
+      <br />
+      Firstname = {data.firstname}
+      <br />
+      Lastname = {data.lastname}
+      <br />
+      Age = {data.age}
+      <br />
+      Roll = {data.rollNo}
+      <br />
     </>
   );
 }
